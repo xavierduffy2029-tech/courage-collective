@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donating Details</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Page-specific styles only (leaves #nav-bar from style.css intact) */
+    .don-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      font-family: 'Poppins', sans-serif;
+      color: rgb(30, 41, 59);
+      line-height: 1.7;
+    }
+
+    /* Hero Section */
+    .don-hero {
+      text-align: center;
+      padding: 2rem 1rem 2.25rem;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      margin-bottom: 2.5rem;
+    }
+
+    .don-hero h1 {
+      font-size: 2.4rem;
+      color: rgb(0, 119, 200);
+      margin: 0 0 0.75rem;
+    }
+
+    .makethiscenter {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: rgb(51, 65, 85);
+    }
+
+    /* Section Styling */
+    .don-section {
+      margin-bottom: 2.75rem;
+    }
+
+    .don-section h2 {
+      color: rgb(0, 119, 200);
+      font-size: 1.65rem;
+      margin: 0 0 1rem;
+      border-left: 5px solid rgb(253, 176, 11);
+      padding-left: 0.75rem;
+    }
+
+    .don-section p {
+      margin: 0 0 1rem;
+      max-width: 68ch;
+    }
+
+    /* Side-by-Side Text + Image Blocks */
+    .split-block {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .split-block.reverse {
+      grid-template-columns: 1fr 1.15fr;
+    }
+
+    .feature-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+      border-bottom: 4px solid rgb(253, 176, 11);
+      display: block;
+    }
+
+    /* Impact Table (Matches Volunteer Table) */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 119, 200, 0.07);
+    }
+
+    .don-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: rgb(255, 255, 255);
+      font-size: 0.94rem;
+    }
+
+    .don-table thead tr:first-child th {
+      background-color: rgb(0, 119, 200);
+      color: #ffffff;
+      font-size: 1.2rem;
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 3px solid rgb(253, 176, 11);
+    }
+
+    .don-table thead tr:nth-child(2) th {
+      background-color: #ffffff;
+      color: rgb(30, 41, 59);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      text-align: center;
+      border-bottom: 2px solid rgba(0, 119, 200, 0.15);
+    }
+
+    .don-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid rgb(13, 89, 188);
+      vertical-align: top;
+    }
+
+    .don-table tbody tr:nth-child(even) {
+      background-color: rgb(250, 248, 245);
+    }
+
+    .don-table td:first-child {
+      font-weight: 600;
+      color: rgb(0, 119, 200);
+      white-space: nowrap;
+    }
+
+    .don-table td:nth-child(2) {
+      font-weight: 700;
+      color: rgb(30, 41, 59);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Centered Call-to-Action Button */
+    .action-center {
+      text-align: center;
+      margin-top: 1.75rem;
+    }
+
+    .don-btn {
+      display: inline-block;
+      background-color: rgb(0, 119, 200);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .don-btn:hover {
+      background-color: rgb(0, 95, 160);
+      transform: translateY(-1px);
+    }
+
+    /* Styled Bullet Lists */
+    .styled-list {
+      padding-left: 1.25rem;
+      margin: 0 0 1rem;
+    }
+
+    .styled-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    .styled-list li::marker {
+      color: rgb(253, 176, 11);
+      font-weight: 700;
+    }
+
+    /* Testimonial Story Cards */
+    .story-card {
+      background-color: rgb(255, 255, 255);
+      border-left: 4px solid rgb(253, 176, 11);
+      padding: 1.25rem 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .story-card p {
+      max-width: 100%;
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* Footer (Matches Volunteer Page) */
+    #footer {
+      background-color: rgb(255, 255, 255);
+      border-top: 3px solid rgb(0, 119, 200);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .footer-divider {
+      width: 48px;
+      height: 3px;
+      background-color: rgb(253, 176, 11);
+      margin: 0 auto 1rem;
+      border-radius: 999px;
+    }
+
+    #footer p {
+      margin: 0.35rem 0;
+      font-size: 0.92rem;
+      color: rgb(51, 65, 85);
+      line-height: 1.6;
+    }
+
+    #footer p:first-of-type {
+      font-weight: 600;
+      color: rgb(0, 119, 200);
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .split-block,
+      .split-block.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-img {
+        height: 250px;
+      }
+
+      .don-table td:first-child,
+      .don-table td:nth-child(2) {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section id="nav-bar">
+    <ul>
+      <li class="nav-item"><a href="./index.html" class="nav-link">Homepage</a></li>
+      <li class="nav-item"><a href="./volunteer.html" class="nav-link">Volunteer Now</a></li>
+      <li class="nav-item"><a href="./donate.html" class="nav-link">Donate Here</a></li>
+      <li class="nav-item"><a href="./aboutUs.html" class="nav-link">About Us</a></li>
+    </ul>
+  </section>
+
+  <main class="don-container">
+    <!-- Hero Section -->
+    <section class="don-hero">
+      <h1>Your Generosity Changes Lives</h1>
+      <p class="makethiscenter"><strong>Every dollar you give provides hope, healing, and support to families fighting cancer. Make an impact today.</strong></p>
+    </section>
+
+    <!-- Section 1 + Image Spot 1 -->
+    <section class="don-section split-block">
+      <div>
+        <h2>Why Your Donation Matters</h2>
+        <p>Cancer doesn't just affect patients—it impacts entire families. Medical bills pile up. Jobs are lost. Daily
+          expenses become overwhelming. Your donation provides the financial lifeline families desperately need.</p>
+        <p>At Courage Collective, 100% of your contribution goes directly to supporting cancer patients and their loved
+          ones. We cover medical expenses, transportation costs, housing assistance, and everyday necessities so
+          families can focus on what matters most: healing.</p>
+      </div>
+      <div>
+        <!-- IMAGE SPOT 1: Replace src with your image -->
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmEhTux5tkfVWy3UI0zNVgOYdYAuQwSGGveIRHh15lvbW34RWaEVF3XtY&s=10" class="feature-img" alt="people supporting eachother" />
+      </div>
+    </section>
+
+    <!-- Impact Table + Donate Button -->
+    <section class="don-section">
+      <div class="table-wrapper">
+        <table class="don-table">
+          <thead>
+            <tr>
+              <th colspan="3">See Your Impact</th>
+            </tr>
+            <tr>
+              <th>Impact Level</th>
+              <th>Donation Amount</th>
+              <th>What It Provides</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Provides Hope</td>
+              <td>$25</td>
+              <td>Covers gas money for a family traveling to treatment appointments</td>
+            </tr>
+            <tr>
+              <td>Provides Comfort</td>
+              <td>$50</td>
+              <td>Supplies care packages with essential items for patients</td>
+            </tr>
+            <tr>
+              <td>Provides Relief</td>
+              <td>$100</td>
+              <td>Helps pay one month of utility bills for a family in crisis</td>
+            </tr>
+            <tr>
+              <td>Provides Support</td>
+              <td>$250</td>
+              <td>Funds counseling sessions for patients and caregivers</td>
+            </tr>
+            <tr>
+              <td>Provides Security</td>
+              <td>$500</td>
+              <td>Covers emergency medical expenses or rent for a family facing financial hardship</td>
+            </tr>
+            <tr>
+              <td>Provides Transformation</td>
+              <td>$1,000+</td>
+              <td>Comprehensive support package including financial aid, counseling, and resources</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="action-center">
+        <a href="donationform.html" target="_blank" class="don-btn">Make Your Donation Now</a>
+      </div>
+    </section>
+
+    <!-- Section 2 + Image Spot 2 -->
+    <section class="don-section split-block reverse">
+      <div>
+        <!-- IMAGE SPOT 2: Replace src with your image -->
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJiEx88rOyD9Yz84ZrBJ__ZovKwmzYC0zWPbttEjFba4rES0x6j28P3ClH&s=10" class="feature-img" alt="Care packages to hand out" />
+      </div>
+      <div>
+        <h2>Where Your Money Goes</h2>
+        <ul class="styled-list">
+          <li><strong>70%</strong> Financial Assistance to Families</li>
+          <li><strong>20%</strong> Emotional Support Programs & Counseling</li>
+          <li><strong>10%</strong> Cancer Awareness & Education Initiatives</li>
+        </ul>
+        <p>We believe in complete transparency. Every donation is tracked, and we report our impact quarterly to our
+          community of supporters.</p>
+      </div>
+    </section>
+
+    <!-- Section 3 + Image Spot 3 -->
+    <section class="don-section split-block">
+      <div>
+        <h2>More Ways to Support</h2>
+        <ul class="styled-list">
+          <li><strong>Corporate Matching</strong> – Check if your employer matches charitable donations</li>
+          <li><strong>Memorial Gifts</strong> – Honor a loved one with a donation in their name</li>
+          <li><strong>Monthly Giving</strong> – Become a sustaining donor with automatic monthly contributions</li>
+          <li><strong>Planned Giving</strong> – Include Courage Collective in your estate planning</li>
+        </ul>
+      </div>
+      <div>
+        <!-- IMAGE SPOT 3: Replace src with your image -->
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0GKWEt-whPaarwOE__cfeweU42wQnQdLL7IIGF-C_UWsHZdXxpdScEs_Z&s=10" class="feature-img" alt="Supporters standing together " />
+      </div>
+    </section>
+
+    <!-- Testimonials / Our Impact -->
+    <section class="don-section">
+      <h2>Our Impact</h2>
+      <div class="story-card">
+        <p>"Thanks to generous donors like you, we received help when we needed it most. Your kindness gave our family
+          hope during the darkest time."<br />
+          <strong>— The Martinez Family</strong></p>
+      </div>
+      <div class="story-card">
+        <p>"As a single mom fighting breast cancer, I felt overwhelmed and scared. The counseling and community I found
+          through Courage Collective helped me stay strong for my kids. I'm two years cancer-free today because of
+          their support."<br />
+          <strong>— Angela R., Breast Cancer Survivor</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <section id="footer">
+    <div class="footer-divider"></div>
+    <p>5673 Hollywood ln. West Hollywood, CA 91456</p>
+    <p>(323) 926-8724 | Head Director: Patrick Heart</p>
+    <p>Office Hours: 10:00am - 5:00pm Mon.-Fri.</p>
+  </section>
+
+</body>
+
+</html>

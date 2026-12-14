@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donation Form | Courage Collective</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-blue: rgb(0, 119, 200);
+      --primary-blue-dark: rgb(0, 95, 160);
+      --accent-gold: rgb(253, 176, 11);
+      --bg-cream: rgb(250, 248, 245);
+      --card-white: rgb(255, 255, 255);
+      --text-dark: rgb(30, 41, 59);
+      --text-muted: rgb(100, 116, 139);
+      --border-light: rgb(226, 232, 240);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    .form-card {
+      background-color: var(--card-white);
+      width: 100%;
+      max-width: 540px;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(0, 119, 200, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      border: 1px solid rgba(0, 119, 200, 0.12);
+    }
+
+    .accent-bar {
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary-blue) 70%, var(--accent-gold) 70%);
+    }
+
+    .form-content {
+      padding: 2.5rem 2.25rem;
+    }
+
+    .form-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(253, 176, 11, 0.2);
+      color: rgb(155, 100, 0);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .form-header h1 {
+      font-size: 1.75rem;
+      color: var(--primary-blue);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label,
+    .group-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-dark);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.92rem;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    input::placeholder {
+      color: rgb(148, 163, 184);
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      background-color: var(--card-white);
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 4px rgba(0, 119, 200, 0.12);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 0.5rem;
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 0;
+      transition: all 0.2s ease;
+    }
+
+    .radio-option:hover {
+      border-color: var(--primary-blue);
+    }
+
+    .radio-option input[type="radio"] {
+      accent-color: var(--primary-blue);
+      cursor: pointer;
+    }
+
+    .radio-option:has(input[type="radio"]:checked) {
+      background-color: rgba(0, 119, 200, 0.08);
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+      font-weight: 600;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+      background-color: var(--primary-blue);
+      border: none;
+      border-bottom: 4px solid var(--accent-gold);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-blue-dark);
+      box-shadow: 0 6px 16px rgba(0, 119, 200, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 520px) {
+      .form-row,
+      .radio-group {
+        grid-template-columns: 1fr;
+      }
+
+      .form-content {
+        padding: 1.75rem 1.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="form-card">
+    <div class="accent-bar"></div>
+    <div class="form-content">
+      <div class="form-header">
+        <span class="badge">Support Our Cause</span>
+        <h1>Donation Form</h1>
+        <p>Every contribution helps make a meaningful difference.</p>
+      </div>
+
+      <form action="submission.html" method="get">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first name" placeholder="Jane" required />
+          </div>
+
+          <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last name" placeholder="Doe" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount">Donation Amount</label>
+            <select name="amount" id="amount" required>
+              <option value="custom amount">Custom Amount?</option>
+              <option value="25">$25</option>
+              <option value="50">$50</option>
+              <option value="100" selected>$100</option>
+              <option value="250">$250</option>
+              <option value="500">$500</option>
+              <option value="1000">$1000</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="custom-amount">Custom Amount ($)</label>
+            <input type="number" id="custom-amount" name="custom amount" min="1" placeholder="Enter amount" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="group-label">Payment Method</label>
+          <div class="radio-group">
+            <label class="radio-option" for="creditcard">
+              <input type="radio" id="creditcard" name="paymentmethod" value="creditcard" required />
+              <span>Credit Card</span>
+            </label>
+
+            <label class="radio-option" for="paypal">
+              <input type="radio" id="paypal" name="paymentmethod" value="paypal" required />
+              <span>PayPal</span>
+            </label>
+
+            <label class="radio-option" for="banktransfer">
+              <input type="radio" id="banktransfer" name="paymentmethod" value="banktransfer" required />
+              <span>Bank Transfer</span>
+            </label>
+          </div>
+        </div>
+
+        <input type="submit" id="submit" name="submit" value="Donate Now" class="submit-btn" />
+      </form>
+    </div>
+  </main>
+
+</body>
+
+</html>

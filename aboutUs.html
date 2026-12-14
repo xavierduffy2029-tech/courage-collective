@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Courage Collective</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Page-specific styles only (leaves #nav-bar, .nav-item, and .nav-link from style.css intact) */
+    .about-container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      font-family: "Poppins", sans-serif;
+      color: rgb(30, 37, 43);
+      line-height: 1.7;
+    }
+
+    /* Hero */
+    .about-hero {
+      text-align: center;
+      padding: 2rem 1rem 2.25rem;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      margin-bottom: 2.5rem;
+    }
+
+    .about-hero h1 {
+      margin-bottom: 0.75rem;
+    }
+
+    #subheadingaboutus {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 1.05rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Sections & Headings */
+    .about-section {
+      background-color: rgb(255, 255, 255);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .about-section h2 {
+      text-align: left;
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      border-left: 5px solid rgb(253, 176, 11);
+      padding-left: 0.75rem;
+    }
+
+    .about-section p {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+
+    .about-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Split Text + Image Layout */
+    .split-block {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .feature-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+      border-bottom: 4px solid rgb(253, 176, 11);
+      display: block;
+    }
+
+    /* Styled Bullet List */
+    .styled-list {
+      padding-left: 1.25rem;
+      margin: 0.75rem 0 0;
+    }
+
+    .styled-list li {
+      margin-bottom: 0.6rem;
+    }
+
+    .styled-list li::marker {
+      color: rgb(253, 176, 11);
+      font-weight: 700;
+    }
+
+    /* Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .team-card {
+      background-color: rgb(250, 248, 245);
+      border-left: 4px solid rgb(253, 176, 11);
+      padding: 1.25rem 1.4rem;
+      border-radius: 10px;
+    }
+
+    .team-card h3 {
+      text-align: left;
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .team-card p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+
+    /* Buttons (Matched to Donation Page .don-btn) */
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .don-btn {
+      display: inline-block;
+      background-color: rgb(0, 119, 200);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .don-btn:hover {
+      background-color: rgb(0, 95, 160);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    #footer {
+      background-color: rgb(255, 255, 255);
+      border-top: 3px solid rgb(0, 119, 200);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .footer-divider {
+      width: 48px;
+      height: 3px;
+      background-color: rgb(253, 176, 11);
+      margin: 0 auto 1rem;
+      border-radius: 999px;
+    }
+
+    #footer p {
+      margin: 0.35rem 0;
+      font-size: 0.92rem;
+      color: rgb(51, 65, 85);
+      line-height: 1.6;
+    }
+
+    #footer p:first-of-type {
+      font-weight: 600;
+      color: rgb(0, 119, 200);
+    }
+
+    @media (max-width: 768px) {
+      .split-block {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-img {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section id="nav-bar">
+    <ul>
+      <li class="nav-item"><a href="./index.html" class="nav-link">Homepage</a></li>
+      <li class="nav-item"><a href="./volunteer.html" class="nav-link">Volunteer Now</a></li>
+      <li class="nav-item"><a href="./donate.html" class="nav-link">Donate Here</a></li>
+      <li class="nav-item"><a href="./aboutUs.html" class="nav-link">About Us</a></li>
+    </ul>
+  </section>
+
+  <main class="about-container">
+    <section class="about-hero">
+      <h1>We Are Courage Collective</h1>
+      <h3 id="subheadingaboutus">A community united in the fight against cancer, providing hope, support, and strength to those who need it most.</h3>
+    </section>
+
+    <!-- IMAGE SPOT 1: How We Started -->
+    <section class="about-section">
+      <div class="split-block">
+        <div>
+          <h2>How We Started</h2>
+          <p>Courage Collective was founded in 2018 by a group of cancer survivors, caregivers, and advocates who saw firsthand the devastating financial and emotional toll cancer takes on families. After witnessing loved ones struggle not only with their diagnosis but also with mounting bills and isolation, they knew something had to change.</p>
+          <p>What began as a small support group in a community center has grown into a thriving nonprofit organization serving hundreds of families each year. Today, Courage Collective stands as a beacon of hope, proving that when we come together, we can make a real difference in the lives of those battling cancer.</p>
+        </div>
+        <div>
+          <!-- Replace src with your 1st image -->
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgvJ4NVMJ4RiGtqD0FospLZvKLdJzPYbYn7ESxH1dRlg&s=10" class="feature-img" alt="Community support group gathering" />
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE SPOT 2: Our Mission -->
+    <section class="about-section">
+      <div class="split-block">
+        <div>
+          <h2>Our Mission</h2>
+          <p>Our mission is to ensure that no one faces cancer alone. We provide financial assistance to cover medical expenses and daily necessities, offer emotional support through counseling and community connection, and spread awareness about cancer prevention and early detection.</p>
+          <p>We believe that courage isn't just about fighting cancer, it's about standing together, supporting one another, and never giving up hope.</p>
+        </div>
+        <div>
+          <!-- Replace src with your 2nd image -->
+          <img src="https://i.ytimg.com/vi/-RxJCut_95M/maxresdefault.jpg" class="feature-img" alt="Cancer patient and their supporting family" />
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>What Drives Us</h2>
+      <ul class="styled-list">
+        <li>We lead with empathy and understanding in everything we do</li>
+        <li>We believe in the power of people coming together for a common cause</li>
+        <li>We operate with honesty and accountability to our donors and those we serve</li>
+        <li>We give families the resources and support they need to fight with courage</li>
+        <li>We never stop believing in brighter days ahead</li>
+      </ul>
+    </section>
+
+    <section class="about-section">
+      <h2>The People Behind the Mission</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <h3>Founder</h3>
+          <p>Xavier Duffy founded Courage Collective in 2018 after his sister's courageous battle with breast cancer. With a background in nonprofit management and a heart for service, Xavier leads our organization with vision, compassion, and unwavering dedication to our mission.</p>
+        </div>
+
+        <div class="team-card">
+          <h3>Head Director</h3>
+          <p>Patrick Heart joined Courage Collective in 2020 and quickly became an essential part of our leadership team. With over 12 years of experience in nonprofit management and community outreach, Patrick oversees daily operations and strategic planning for the organization. His leadership ensures that every program runs smoothly and that we continue to grow our impact. Patrick is deeply committed to our mission and works tirelessly to expand our reach and support more families in need.</p>
+        </div>
+
+        <div class="team-card">
+          <h3>Medical Advisor</h3>
+          <p>Dr. Lee Chen is a board-certified oncologist with over 15 years of experience treating cancer patients. He guides our programs and ensures we're meeting the real medical, emotional, and financial needs of those we serve. His expertise helps us provide the most effective support possible.</p>
+        </div>
+
+        <div class="team-card">
+          <h3>Volunteer Coordinator</h3>
+          <p>Emily Stockton manages our incredible team of 150+ volunteers and ensures everyone has the training, resources, and support they need to make an impact. As a former caregiver herself, Emily understands the importance of community and connection in the cancer journey.</p>
+        </div>
+
+        <div class="team-card">
+          <h3>Director of Fundraising</h3>
+          <p>Michael Thomson brings 10 years of fundraising experience to Courage Collective. He builds relationships with donors, organizes events, and ensures we have the resources to continue our life-changing work. His passion for the cause drives everything he does.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMAGE SPOT 3: Making a Difference -->
+    <section class="about-section">
+      <div class="split-block">
+        <div>
+          <h2>Making a Difference</h2>
+          <p><span class="strong">Since our founding, Courage Collective has:</span></p>
+          <ul class="styled-list">
+            <li>Supported over 500 families affected by cancer</li>
+            <li>Distributed more than $250,000 in financial assistance</li>
+            <li>Provided 1,000+ hours of emotional counseling and support</li>
+            <li>Reached 10,000+ people through awareness campaigns and educational programs</li>
+            <li>Built a network of 150+ dedicated volunteers</li>
+          </ul>
+        </div>
+        <div>
+          <!-- Replace src with your 3rd image -->
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw-yyMMhuMimBzB4B2U-7g1nvm-vCmU5iCEuofcVdL6Wa_iehUnApWCXh1&s=10" class="feature-img" alt="Family and friends celebrating surviving cancer" />
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Working Together</h2>
+      <p>We're proud to partner with local hospitals, cancer treatment centers, community organizations, and businesses that share our commitment to supporting those affected by cancer. Together, we're building a stronger, more compassionate community.</p>
+    </section>
+
+    <section class="about-section">
+      <h2>Join Our Mission</h2>
+      <p>Whether you donate, volunteer, or simply spread the word, you can be part of the Courage Collective community. Together, we're building a future where no one faces cancer alone.</p>
+      <div class="action-row">
+        <a href="volunteerform.html" target="_blank" class="don-btn">Volunteer With Us</a>
+        <a href="donationform.html" target="_blank" class="don-btn">Make Your Donation Now</a>
+      </div>
+    </section>
+  </main>
+
+  <section id="footer">
+    <div class="footer-divider"></div>
+    <p>5673 Hollywood ln. West Hollywood,CA 91456</p>
+    <p>(323)9268-7243 Head director (Patrick Heart)</p>
+    <p>Office Hours:10:00am-5:00pm Mon.-Fri.</p>
+  </section>
+</body>
+
+</html>

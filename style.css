@@ -1,0 +1,179 @@
+/* ==============================
+   Company Website Styles
+   ============================== */
+
+   .poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+/* ===== 1. UNIVERSAL ===== */
+* {
+   box-sizing: border-box;
+}
+
+/* ===== 2. TYPE SELECTORS ===== */
+/* tags like body, section, h1, p (Parts 2 and 5) */
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgb(30, 37, 43);
+    font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  text-align: center;
+}
+
+
+h1 {color: rgb(0, 119, 200);
+font-size: 48px;
+text-align: center;
+font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+
+}
+
+h2 {color: rgb(212, 158, 42);
+font-style: italic;
+text-align: center;
+ font-family: "Poppins", sans-serif;
+  font-weight: 400;
+
+}
+
+h3 {color: rgb(212, 158, 42);
+font-style: italic;
+text-align: center;
+
+}
+
+a {color: rgb(212, 158, 42);
+text-decoration: none;
+}
+body {
+   background-color:rgb(250, 248, 245); 
+}
+
+ul {
+
+}
+
+li {
+
+}
+
+img {
+
+}
+
+thead {background-color:  rgb(0, 119, 200);
+color: white;
+padding: 10px;
+
+}
+
+tbody {	padding: 8px;
+border-bottom: 1px solid rgb(212, 158, 42);
+
+}
+
+form {
+
+}
+
+
+
+#footer {
+    background-color: rgb(255, 255, 255);
+    border-top: 3px solid rgb(0, 119, 200);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    padding: 2rem 1.25rem;
+    margin-top: 3.5rem;
+  }
+
+  .footer-divider {
+    width: 48px;
+    height: 3px;
+    background-color: rgb(253, 176, 11);
+    margin: 0 auto 1rem;
+    border-radius: 999px;
+  }
+
+  #footer p {
+    margin: 0.35rem 0;
+    font-size: 0.92rem;
+    color: rgb(51, 65, 85);
+    line-height: 1.6;
+  }
+
+  #footer p:first-of-type {
+    font-weight: 600;
+    color: rgb(0, 119, 200);
+  }
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===== 3. CLASS SELECTORS ===== */
+/* start with a dot, like .tagline (Part 3) */
+.nav-item {
+    display: inline-block;
+    margin: 0 10px;
+}
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.button{
+    display: inline-block;
+    background-color:rgb(0, 119, 200);
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: rgb(253, 176, 11) ;
+}
+.makethiscenter{
+    text-align: center;
+     font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+
+}
+#page-title {
+    font-family: 'Verdana', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+.strong{
+    color:rgb(0, 119, 200);
+     font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+/* ===== 4. ID SELECTORS ===== */
+/* start with a hash, like #page-title (Part 4) */
+#nav-bar {
+    background-color:rgb(0, 119, 200);
+    padding: 10px;
+    text-align: center;
+}
+
+#hero{
+    background-color: rgb(250, 248, 245);
+text-align: center;
+padding: 20px;
+border-radius: 10px;
+}
+#subheadingaboutus{
+    color: rgb(30, 37, 43);
+}
+#nav-bar{
+    padding: 20px;
+    border-radius: 10px;
+}

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteering Opportunities</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    /* Page-specific styles only (leaves #nav-bar from style.css intact) */
+    .vol-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      font-family: 'Poppins', sans-serif;
+      color: rgb(30, 41, 59);
+      line-height: 1.7;
+    }
+
+    .vol-hero {
+      text-align: center;
+      padding: 2rem 1rem 2.25rem;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      margin-bottom: 2.5rem;
+    }
+
+    .vol-hero h1 {
+      font-size: 2.4rem;
+      color: rgb(0, 119, 200);
+      margin: 0 0 0.75rem;
+    }
+
+    .makethiscenter {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      color: rgb(51, 65, 85);
+    }
+
+    .vol-section {
+      margin-bottom: 2.75rem;
+    }
+
+    .vol-section h2 {
+      color: rgb(0, 119, 200);
+      font-size: 1.65rem;
+      margin: 0 0 1rem;
+      border-left: 5px solid rgb(253, 176, 11);
+      padding-left: 0.75rem;
+    }
+
+    .vol-section p {
+      margin: 0 0 1rem;
+      max-width: 68ch;
+    }
+
+    .split-block {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .split-block.reverse {
+      grid-template-columns: 1fr 1.15fr;
+    }
+
+    .feature-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+      border-bottom: 4px solid rgb(253, 176, 11);
+      display: block;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 119, 200, 0.07);
+    }
+
+    .vol-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: rgb(255, 255, 255);
+      font-size: 0.94rem;
+    }
+
+    .vol-table thead tr:first-child th {
+      background-color: rgb(0, 119, 200);
+      color: #ffffff;
+      font-size: 1.2rem;
+      padding: 1rem;
+      text-align: center;
+      border-bottom: 3px solid rgb(253, 176, 11);
+    }
+
+    .vol-table thead tr:nth-child(2) th {
+      background-color: rgba(253, 176, 11, 0.22);
+      color: rgb(30, 41, 59);
+      font-weight: 700;
+      padding: 0.85rem 1rem;
+      text-align: left;
+    }
+
+    .vol-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid rgb(13, 89, 188);
+      vertical-align: top;
+    }
+
+    .vol-table tbody tr:nth-child(even) {
+      background-color: rgb(250, 248, 245);
+    }
+
+    .vol-table td:first-child {
+      font-weight: 600;
+      color: rgb(0, 119, 200);
+      white-space: nowrap;
+    }
+
+    .vol-table td:last-child {
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .centered-list-box {
+      background-color: rgb(255, 255, 255);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      border: 1px solid rgba(0, 119, 200, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 119, 200, 0.06);
+    }
+
+    .centered-list-box h2 {
+      border-left: none;
+      padding-left: 0;
+      display: inline-block;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      padding-bottom: 0.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .centered-list {
+      list-style-position: inside;
+      text-align: center;
+      padding: 0;
+      margin: 0 auto;
+      max-width: 650px;
+    }
+
+    .centered-list li {
+      font-size: 1.02rem;
+      color: rgb(30, 41, 59);
+      margin-bottom: 0.65rem;
+    }
+
+    .centered-list li::marker {
+      color: rgb(253, 176, 11);
+      font-weight: 700;
+    }
+
+    .expect-list {
+      padding-left: 1.25rem;
+      margin: 0;
+    }
+
+    .expect-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    .expect-list li::marker {
+      color: rgb(253, 176, 11);
+    }
+
+    .action-center {
+      grid-column: 1 / -1;
+      text-align: center;
+      margin-top: 0.75rem;
+    }
+
+    .vol-btn {
+      display: inline-block;
+      background-color: rgb(0, 119, 200);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .vol-btn:hover {
+      background-color: rgb(0, 95, 160);
+      transform: translateY(-1px);
+    }
+
+    .story-card {
+      background-color: rgb(255, 255, 255);
+      border-left: 4px solid rgb(253, 176, 11);
+      padding: 1.25rem 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .story-card p {
+      max-width: 100%;
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    #footer {
+      background-color: rgb(255, 255, 255);
+      border-top: 3px solid rgb(0, 119, 200);
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .footer-divider {
+      width: 48px;
+      height: 3px;
+      background-color: rgb(253, 176, 11);
+      margin: 0 auto 1rem;
+      border-radius: 999px;
+    }
+
+    #footer p {
+      margin: 0.35rem 0;
+      font-size: 0.92rem;
+      color: rgb(51, 65, 85);
+      line-height: 1.6;
+    }
+
+    #footer p:first-of-type {
+      font-weight: 600;
+      color: rgb(0, 119, 200);
+    }
+
+    @media (max-width: 768px) {
+      .split-block,
+      .split-block.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-img {
+        height: 250px;
+      }
+
+      .vol-table td:first-child,
+      .vol-table td:last-child {
+        white-space: normal;
+      }
+    }
+
+  </style>
+</head>
+
+<body class="no-form-css">
+  <section id="nav-bar">
+    <ul>
+      <li class="nav-item"><a href="./index.html" class="nav-link">Homepage</a></li>
+      <li class="nav-item"><a href="./volunteer.html" class="nav-link">Volunteer Now</a></li>
+      <li class="nav-item"><a href="./donate.html" class="nav-link">Donate Here</a></li>
+      <li class="nav-item"><a href="./aboutUs.html" class="nav-link">About Us</a></li>
+    </ul>
+  </section>
+
+  <main class="vol-container">
+    <section class="vol-hero">
+      <h1>Join Our Team of Champions</h1>
+      <p class="makethiscenter"><strong>Your time, skills, and compassion can change lives. Become a volunteer with Courage Collective and
+          make a real difference in the fight against cancer.</strong></p>
+    </section>
+
+    <section class="vol-section split-block">
+      <div>
+        <h2>Why Volunteer With Us?</h2>
+        <p>Volunteers are the heart of Courage Collective. Every hour you give brings comfort, support, and hope to
+          families facing cancer. Whether you have a few hours a month or can commit to regular service, your
+          contribution matters.</p>
+        <p>Join a community of passionate individuals united by one mission: ensuring no one faces cancer alone.</p>
+      </div>
+      <div>
+        <img src="https://vermont100.com/wp-content/uploads/2019/11/Vermont-100-Race-Volunteer-Information-Photo-of-Volunteer-with-Water-at-Aid-Station.jpg" class="feature-img" alt="volunteers helping out at a cancer run" />
+      </div>
+    </section>
+
+    <section class="vol-section">
+      <div class="table-wrapper">
+        <table class="vol-table">
+          <thead>
+            <tr>
+              <th colspan="3">How You Can Help</th>
+            </tr>
+           <tr style="background-color: #ffffff; text-align: center;">
+  <th>Volunteer Role</th>
+  <th>Description</th>
+  <th>Time Commitment</th>
+</tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Support Group Facilitator</td>
+              <td>Lead or co-lead weekly support groups for patients and caregivers. Provide a safe space for
+                sharing experiences.</td>
+              <td>2-4 hours per week</td>
+            </tr>
+            <tr>
+              <td>Fundraising Event Volunteer</td>
+              <td>Help organize and run fundraising events like charity walks, auctions, and awareness campaigns.</td>
+              <td>Flexible, event-based</td>
+            </tr>
+            <tr>
+              <td>Patient Companion</td>
+              <td>Spend time with patients during treatment, offer companionship, run errands, or provide
+                transportation.</td>
+              <td>4-8 hours per month</td>
+            </tr>
+            <tr>
+              <td>Administrative Support</td>
+              <td>Assist with office tasks, data entry, social media management, or donor communications.</td>
+              <td>Flexible, remote options</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTILOilNNaaycgvrPbbaVSdqam-k7Bvsdzd1HDsebBCWgEv6rJU37Wu_iCD&s=10" class="feature-img" alt="People helping out by packing ,edical items">
+<br>
+    <section class="vol-section centered-list-box">
+      <h2>What We're Looking For</h2>
+      <br />
+      <ol class="centered-list">
+        <li>Must be 18 years or older</li>
+        <li>Complete a background check</li>
+        <li>Attend a volunteer orientation and training session</li>
+        <li>Commit to at least 3 months of service</li>
+        <li>Demonstrate compassion, reliability, and respect for confidentiality</li>
+      </ol>
+    </section>
+
+    <section class="vol-section split-block reverse">
+      <div>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ29BGG5v1kllPF_pa24fVtDstfsANs-hRo-iwXGhQZrjKHUCWyfDNOab38&s=10" class="feature-img" alt="volunteers helping out" />
+      </div>
+      <div>
+        <h2>What to Expect</h2>
+         <p>When you join Courage Collective as a volunteer, you become part of a supportive team dedicated to making an
+          impact. We provide:</p>
+        <ul class="expect-list">
+          <li><strong>Comprehensive Training</strong> – Learn about cancer support, communication skills, and volunteer best practices</li>
+          <li><strong>Ongoing Support</strong> – Regular check-ins with volunteer coordinators and access to resources</li>
+          <li><strong>Community Connection</strong> – Meet like-minded individuals passionate about the cause</li>
+          <li><strong>Personal Growth</strong> – Gain valuable experience while making a meaningful difference</li>
+        </ul>
+      </div>
+      <div class="action-center">
+        <a href="volunteerform.html" target="_blank" class="vol-btn">Volunteer With Us</a>
+      </div>
+    </section>
+
+    <section class="vol-section">
+      <h2>Hear From Our Volunteers</h2>
+      <div class="story-card">
+        <p>"Volunteering with Courage Collective has been the most rewarding experience of my life. Knowing that I'm
+          helping families during their toughest moments gives me purpose. The gratitude and strength I see in the
+          people we serve inspires me every day." — <strong>David M., Volunteer Support Group Facilitator</strong></p>
+      </div>
+      <div class="story-card">
+        <p>"Volunteering with Courage Collective has been the most rewarding experience of my life. Knowing that I'm
+          helping families during their toughest moments gives me purpose. The gratitude and strength I see in the
+          people we serve inspires me every day." — <strong>Robert and Jennifer S., Donation Recipients</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <section id="footer">
+    <div class="footer-divider"></div>
+    <p>5673 Hollywood ln. West Hollywood,CA 91456</p>
+    <p>(323)9268-7243 Head director (Patrick Heart)</p>
+    <p>Office Hours:10:00am-5:00pm Mon.-Fri.</p>
+  </section>
+</body>
+
+</html>

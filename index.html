@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Courage Collective Homepage</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    /* Page-specific styles only (leaves #nav-bar from style.css intact) */
+    .home-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      font-family: 'Poppins', sans-serif;
+      color: rgb(30, 41, 59);
+      line-height: 1.7;
+    }
+
+    /* Hero Section */
+    #hero {
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      margin-bottom: 2.5rem;
+    }
+
+    #hero h1 {
+      font-size: 2.5rem;
+      color: rgb(0, 119, 200);
+      margin: 0 0 0.35rem;
+    }
+
+    #hero h2 {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: rgb(100, 116, 139);
+      margin: 0 0 1.5rem;
+    }
+
+    #HeadImage {
+      width: 380px;
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 119, 200, 0.12);
+    }
+
+    /* Section Headings */
+    .home-section {
+      margin-bottom: 2.75rem;
+    }
+
+    .home-section h2 {
+      color: rgb(0, 119, 200);
+      font-size: 1.65rem;
+      margin: 0 0 1rem;
+      border-left: 5px solid rgb(253, 176, 11);
+      padding-left: 0.75rem;
+    }
+
+    .home-section p {
+      margin: 0 0 1rem;
+      max-width: 68ch;
+    }
+
+    /* Side-by-Side Text + Larger Image Layout */
+    .split-block {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .split-block.reverse {
+      grid-template-columns: 1fr 1.15fr;
+    }
+
+    .feature-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+      border-bottom: 4px solid rgb(253, 176, 11);
+      display: block;
+    }
+
+    /* How Do We Help Cards */
+    .help-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .help-card {
+      background-color: rgb(255, 255, 255);
+      padding: 1.4rem;
+      border-radius: 14px;
+      border-top: 4px solid rgb(0, 119, 200);
+      box-shadow: 0 6px 18px rgba(0, 119, 200, 0.06);
+    }
+
+    .help-card .strong {
+      display: block;
+      color: rgb(0, 119, 200);
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .help-card p {
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    /* Centered Action Buttons */
+    .action-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .action-btn {
+      display: inline-block;
+      background-color: rgb(0, 119, 200);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .action-btn:hover {
+      background-color: rgb(0, 95, 160);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.secondary {
+      background-color: rgb(253, 176, 11);
+      color: rgb(30, 41, 59);
+      border-bottom-color: rgb(0, 119, 200);
+    }
+
+    .action-btn.secondary:hover {
+      background-color: rgb(235, 160, 5);
+    }
+
+    /* Centered Bullet Points for Our Impact */
+    .impact-box {
+      background-color: rgb(255, 255, 255);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(0, 119, 200, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 119, 200, 0.06);
+    }
+
+    .impact-box h2 {
+      border-left: none;
+      padding-left: 0;
+      display: inline-block;
+      border-bottom: 3px solid rgb(253, 176, 11);
+      padding-bottom: 0.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .impact-list {
+      list-style-position: inside;
+      text-align: center;
+      padding: 0;
+      margin: 0 auto;
+      display: inline-block;
+    }
+
+    .impact-list li {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: rgb(30, 41, 59);
+      margin-bottom: 0.65rem;
+    }
+
+    .impact-list li::marker {
+      color: rgb(253, 176, 11);
+      font-size: 1.25rem;
+    }
+
+    /* Stories of Courage */
+    .story-card {
+      background-color: rgb(255, 255, 255);
+      border-left: 4px solid rgb(253, 176, 11);
+      padding: 1.25rem 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .story-card p {
+      max-width: 100%;
+      margin: 0;
+      font-size: 0.96rem;
+    }
+
+    /* Footer at the Bottom */
+    #footer {
+      background-color: rgb(0, 119, 200);
+      color: #ffffff;
+      text-align: center;
+      padding: 1.75rem 1rem;
+      margin-top: 2rem;
+      border-top: 4px solid rgb(253, 176, 11);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #footer p {
+      margin: 0.3rem 0;
+      font-size: 0.92rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .split-block,
+      .split-block.reverse,
+      .help-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section id="nav-bar">
+    <ul>
+      <li class="nav-item"><a href="./index.html" class="nav-link">Homepage</a></li>
+      <li class="nav-item"><a href="./volunteer.html" class="nav-link">Volunteer Now</a></li>
+      <li class="nav-item"><a href="./donate.html" class="nav-link">Donate Here</a></li>
+      <li class="nav-item"><a href="./aboutUs.html" class="nav-link">About Us</a></li>
+    </ul>
+  </section>
+
+  <main class="home-container">
+    <section>
+      <header id="hero">
+        <h1>Courage Collective</h1>
+        <h2>One mission endless courage</h2>
+        <img src="./magic-school-image (1).jpg" id="HeadImage" alt="Company logo" />
+      </header>
+    </section>
+
+    <section class="home-section split-block">
+      <div>
+        <h2>Who are we?</h2>
+        <p>Courage Collective is a nonprofit organization dedicated to supporting individuals and families affected by
+          cancer. We believe that no one should face this battle alone. Through financial assistance, emotional
+          support, and community connection, we empower patients and their loved ones to fight with courage and hope.</p>
+        <p>Our mission is simple: unite donors, volunteers, and supporters to create lasting change in the lives of
+          those battling cancer.</p>
+      </div>
+      <div>
+        <img src="https://www.rockthetreatment.com/wp-content/uploads/2019/12/helping-cancer-patient.jpg" width="300" class="feature-img" alt="Cancer survivor with their friends and family"class="feature-img" alt="Cancer patient being comforted by her mother" />
+      </div>
+    </section>
+
+    <section class="home-section">
+      <h2>How do we help?</h2>
+      <div class="help-grid">
+        <div class="help-card">
+          <strong class="strong">Financial Assistance</strong>
+          <p>We provide direct financial support to help cover medical bills, treatment costs, and daily expenses for families in need.</p>
+        </div>
+
+        <div class="help-card">
+          <strong class="strong">Emotional Support</strong>
+          <p>Our trained volunteers offer counseling, support groups, and a caring community for patients and caregivers navigating their cancer journey.</p>
+        </div>
+
+        <div class="help-card">
+          <strong class="strong">Awareness & Education</strong>
+          <p>We spread cancer awareness, share prevention resources, and educate communities about early detection and treatment options.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section split-block reverse">
+      <div>
+        <img src="https://www.cancer.org/adobe/dynamicmedia/deliver/dm-aid--47146ec6-c68a-4057-8c58-d56c4cb1340f/volunteer-events-relay-for-life.jpg?preferwebp=true&quality=82" width="300" class="feature-img" alt="Cancer survivor with their friends and family" />
+      </div>
+      <div>
+        <h2>Making a difference today</h2>
+        <p>Whether you donate, volunteer, or spread the word, your support fuels our mission. Every contribution, big or small brings hope to someone fighting cancer.</p>
+        <p><strong>Donate</strong> — Your generosity provides critical resources to families in crisis. Make an impact today.</p>
+        <p><strong>Volunteer</strong> — Join our team of compassionate supporters. Share your time, skills, and heart with those who need it most.</p>
+        <div class="action-links">
+          <a href="./volunteer.html" class="action-btn">Volunteer Now</a>
+          <a href="./donate.html" class="action-btn secondary">Donate Here</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section impact-box">
+      <h2>Our Impact</h2>
+      <br />
+      <ul class="impact-list">
+        <li>500+ Families Supported</li>
+        <li>250,000 in Financial Aid Distributed</li>
+        <li>1,000+ Volunteer Hours</li>
+      </ul>
+    </section>
+<section class="home-section">
+      <h2>Stories of Courage</h2>
+      <div class="story-card">
+        <p>"Courage Collective gave us hope when we needed it most. Their support helped our family focus on healing
+          instead of worrying about bills. We're forever grateful." — <strong>Sarah M., Cancer Survivor</strong></p>
+      </div>
+      <div class="story-card">
+        <p>"When my husband was diagnosed with stage 3 cancer, our world turned upside down. Courage Collective didn't
+          just help with medical bills—they gave us emotional support and reminded us we weren't alone. Their
+          volunteers became like family." — <strong>Maria T., Caregiver</strong></p>
+      </div>
+      <div class="story-card">
+        <p>"I volunteer with Courage Collective because I saw firsthand how they helped my best friend during her cancer
+          battle. Now I want to give back and be that hope for someone else." — <strong>Jessica L., Volunteer</strong></p>
+      </div>
+    </section>
+  </main>
+
+<style>
+  #footer {
+    background-color: rgb(255, 255, 255);
+    border-top: 3px solid rgb(0, 119, 200);
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    padding: 2rem 1.25rem;
+    margin-top: 3.5rem;
+  }
+
+  .footer-divider {
+    width: 48px;
+    height: 3px;
+    background-color: rgb(253, 176, 11);
+    margin: 0 auto 1rem;
+    border-radius: 999px;
+  }
+
+  #footer p {
+    margin: 0.35rem 0;
+    font-size: 0.92rem;
+    color: rgb(51, 65, 85);
+    line-height: 1.6;
+  }
+
+  #footer p:first-of-type {
+    font-weight: 600;
+    color: rgb(0, 119, 200);
+  }
+</style>
+
+<section id="footer">
+  <div class="footer-divider"></div>
+  <p>5673 Hollywood ln. West Hollywood,CA 91456</p>
+  <p>(323)9268-7243 Head director (Patrick Heart)</p>
+  <p>Office Hours:10:00am-5:00pm Mon.-Fri.</p>
+</section>
+</section>
+</body>
+
+</html>
